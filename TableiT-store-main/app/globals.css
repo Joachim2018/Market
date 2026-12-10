@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 1200px 700px at 50% -10%, #2c1c10 0%, #170f0a 55%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 68px
+    ),
+    #170f0a;
+}
+
+::selection {
+  background: #c9974a;
+  color: #221708;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.card-tilt {
+  transform: rotate(var(--tilt, -0.6deg));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+.card-tilt:hover {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.float {
+  animation: bob 6s ease-in-out infinite;
+}
+.float2 {
+  animation: bob 7s ease-in-out infinite 0.8s;
+}

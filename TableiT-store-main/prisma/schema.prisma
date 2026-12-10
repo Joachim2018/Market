@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  slug        String      @unique
+  description String
+  // price stored as a whole-number integer in the smallest sane unit for
+  // the currency (e.g. whole Naira, not kobo) to avoid float rounding bugs
+  price       Int
+  currency    String      @default("NGN")
+  monogram    String      @default("T")
+  fileUrl     String
+  active      Boolean     @default(true)
+  sortOrder   Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  orderItems  OrderItem[]
+}
+
+model Order {
+  id               String      @id @default(cuid())
+  txRef            String      @unique
+  customerEmail    String
+  customerName     String?
+  totalAmount      Int
+  currency         String      @default("NGN")
+  status           OrderStatus @default(PENDING)
+  flwTransactionId String?
+  createdAt        DateTime    @default(now())
+  paidAt           DateTime?
+  items            OrderItem[]
+}
+
+model OrderItem {
+  id            String   @id @default(cuid())
+  order         Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId       String
+  product       Product  @relation(fields: [productId], references: [id])
+  productId     String
+  productName   String
+  quantity      Int
+  unitPrice     Int
+  downloadToken String   @unique @default(cuid())
+  downloadCount Int      @default(0)
+}
